@@ -1,9 +1,7 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import TrustStrip from "@/components/TrustStrip";
 import About from "@/components/About";
 import Process from "@/components/Process";
-import Stats from "@/components/Stats";
 import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
@@ -12,10 +10,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
-      <About />
 
-      <section className="max-w-7xl mx-auto px-6 py-24">
+      <section className="max-w-7xl mx-auto px-6 py-14">
         <Reveal>
           <p className="font-mark text-2xl text-clay mb-2 -rotate-1">What we paint</p>
           <h2 className="font-display text-4xl font-bold mb-12">Two ways we work</h2>
@@ -57,8 +53,8 @@ export default function Home() {
         </div>
       </section>
 
+      <About />
       <Process />
-      <Stats />
       <Testimonials limit={3} />
       <CTA />
     </>

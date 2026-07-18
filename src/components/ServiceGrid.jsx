@@ -14,7 +14,7 @@ export default function ServiceGrid({
   compact = false,
 }) {
   return (
-    <section id={id} className={`max-w-7xl mx-auto px-6 ${compact ? "py-16" : "py-24"}`}>
+    <section id={id} className={`max-w-7xl mx-auto px-6 ${compact ? "py-10" : "py-14"}`}>
       <div className="flex items-end justify-between flex-wrap gap-4 mb-12">
         <Reveal>
           {eyebrow && (

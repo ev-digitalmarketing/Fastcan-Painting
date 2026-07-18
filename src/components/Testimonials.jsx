@@ -26,7 +26,7 @@ export default function Testimonials({
 }) {
   const shown = limit ? quotes.slice(0, limit) : quotes;
   return (
-    <section id={id} className="max-w-7xl mx-auto px-6 py-24">
+    <section id={id} className="max-w-7xl mx-auto px-6 py-14">
       <Reveal>
         <p className="font-mark text-2xl text-clay mb-2 -rotate-1">{eyebrow}</p>
         <h2 className="font-display text-4xl font-bold mb-12">{heading}</h2>

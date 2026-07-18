@@ -29,7 +29,7 @@ export default function PortfolioPage() {
         description="A sample of residential and commercial projects finished across Toronto and the GTA — every one quoted fast, priced fixed, and finished on the date we promised."
       />
 
-      <section className="max-w-7xl mx-auto px-6 py-24">
+      <section className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={(i % 3) * 0.08}>

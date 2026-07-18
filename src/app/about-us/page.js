@@ -1,7 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import About from "@/components/About";
 import Process from "@/components/Process";
-import Stats from "@/components/Stats";
 import CTA from "@/components/CTA";
 
 export const metadata = {
@@ -20,7 +19,6 @@ export default function AboutUsPage() {
       />
       <About />
       <Process />
-      <Stats />
       <CTA />
     </>
   );
