@@ -18,16 +18,22 @@ const quotes = [
   },
 ];
 
-export default function Testimonials() {
+export default function Testimonials({
+  id = "testimonials",
+  eyebrow = "Client notes",
+  heading = "On record",
+  limit,
+}) {
+  const shown = limit ? quotes.slice(0, limit) : quotes;
   return (
-    <section id="work" className="max-w-7xl mx-auto px-6 py-24">
+    <section id={id} className="max-w-7xl mx-auto px-6 py-24">
       <Reveal>
-        <p className="font-mark text-2xl text-clay mb-2 -rotate-1">Client notes</p>
-        <h2 className="font-display text-4xl font-bold mb-12">On record</h2>
+        <p className="font-mark text-2xl text-clay mb-2 -rotate-1">{eyebrow}</p>
+        <h2 className="font-display text-4xl font-bold mb-12">{heading}</h2>
       </Reveal>
 
       <div className="grid md:grid-cols-3 gap-4">
-        {quotes.map((q, i) => (
+        {shown.map((q, i) => (
           <Reveal key={q.name} delay={i * 0.1}>
             <div className="bg-white h-full p-8 rounded-md border border-ink/5 shadow-sm">
               <p className="text-ink/70 text-sm leading-relaxed">&ldquo;{q.text}&rdquo;</p>

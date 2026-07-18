@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import SwatchDivider from "./SwatchDivider";
 
 const container = {
@@ -51,18 +52,18 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={line} className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#contact"
+            <Link
+              href="/contact-us"
               className="bg-mustard hover:bg-clay hover:text-canvas text-ink font-semibold px-6 py-3 rounded-sm transition-colors duration-200"
             >
               Book Your Estimate
-            </a>
-            <a
-              href="#work"
+            </Link>
+            <Link
+              href="/portfolio"
               className="border border-canvas/30 hover:border-mustard hover:text-mustard px-6 py-3 rounded-sm transition-colors duration-200"
             >
               See Recent Work
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div
