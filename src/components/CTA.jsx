@@ -13,7 +13,7 @@ export default function CTA() {
   }
 
   return (
-    <section id="contact" className="bg-ink text-canvas py-14">
+    <section id="contact" className="bg-ink text-canvas py-24">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
         <Reveal>
           <p className="font-mark text-2xl text-mustard mb-2 -rotate-1">Next steps</p>

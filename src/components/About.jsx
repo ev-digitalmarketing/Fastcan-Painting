@@ -2,7 +2,7 @@ import Reveal from "./Reveal";
 
 export default function About() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-12 gap-10">
+    <section className="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-12 gap-10">
       <div className="md:col-span-4">
         <Reveal>
           <p className="font-mark text-2xl text-clay mb-2 -rotate-1">Who we are</p>

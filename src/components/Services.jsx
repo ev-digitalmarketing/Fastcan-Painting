@@ -3,36 +3,34 @@
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
-const services = [
+const serviceGroups = [
   {
-    n: "01",
-    title: "Interior Painting",
-    body: "Walls, ceilings, and trim with clean cut-lines and premium low-VOC paint, finished in days, not weeks.",
+    key: "residential",
+    label: "For homeowners",
+    title: "Residential Services",
+    body: "From a single room to a full exterior repaint, finished clean and on schedule.",
+    accent: "text-clay",
+    items: [
+      "Interior Painting",
+      "Exterior Painting",
+      "Condo & Rental Turnover",
+      "Cabinet Refinishing",
+      "Deck & Fence Staining",
+      "Drywall Repair & Patching",
+    ],
   },
   {
-    n: "02",
-    title: "Exterior Painting",
-    body: "Siding, stucco, and trim prepped, primed, and coated to hold up through a full GTA winter.",
-  },
-  {
-    n: "03",
-    title: "Cabinet Refinishing",
-    body: "Spray-finished kitchen and bathroom cabinets for a factory-smooth look at a fraction of replacement cost.",
-  },
-  {
-    n: "04",
-    title: "Condo & Rental Turnover",
-    body: "Fast between-tenant repaints priced per unit, scheduled around your move-out and move-in dates.",
-  },
-  {
-    n: "05",
-    title: "Commercial Painting",
-    body: "Retail, office, and lobby repaints scheduled after-hours or on weekends to keep your business open.",
-  },
-  {
-    n: "06",
-    title: "Deck & Fence Staining",
-    body: "Pressure-washed, sanded, and stained to bring tired outdoor wood back to life before summer.",
+    key: "commercial",
+    label: "For businesses",
+    title: "Commercial Services",
+    body: "After-hours and weekend scheduling so your business stays open while we work.",
+    accent: "text-wet",
+    items: [
+      "Office Painting",
+      "Retail & Storefront Painting",
+      "Warehouse & Industrial Painting",
+      "Multi-Unit & Property Management",
+    ],
   },
 ];
 
@@ -51,17 +49,30 @@ export default function Services() {
         </Reveal>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {services.map((s, i) => (
-          <Reveal key={s.n} delay={(i % 3) * 0.08}>
+      <div className="grid md:grid-cols-2 gap-6">
+        {serviceGroups.map((group, gi) => (
+          <Reveal key={group.key} delay={gi * 0.1}>
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="bg-canvas-2 hover:bg-white h-full p-8 rounded-md border border-ink/5 shadow-sm hover:shadow-lg transition-colors duration-200"
+              className="bg-canvas-2 hover:bg-white h-full p-8 sm:p-10 rounded-md border border-ink/5 shadow-sm hover:shadow-lg transition-colors duration-200"
             >
-              <p className="font-display text-clay text-sm mb-2">{s.n}</p>
-              <h3 className="font-display text-2xl font-semibold mb-2">{s.title}</h3>
-              <p className="text-ink/60 text-sm">{s.body}</p>
+              <p className={`font-display text-sm uppercase tracking-wide mb-2 ${group.accent}`}>
+                {group.label}
+              </p>
+              <h3 className="font-display text-3xl font-bold mb-3">{group.title}</h3>
+              <p className="text-ink/60 text-sm mb-6">{group.body}</p>
+
+              <ul className="space-y-3">
+                {group.items.map((item, i) => (
+                  <li key={item} className="flex items-baseline gap-3 border-t border-ink/10 pt-3 first:border-t-0 first:pt-0">
+                    <span className={`font-display text-sm ${group.accent}`}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-semibold">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </Reveal>
         ))}

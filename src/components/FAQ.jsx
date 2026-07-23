@@ -66,7 +66,7 @@ function FAQItem({ q, a, index }) {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="bg-canvas-2 py-14">
+    <section id="faq" className="bg-canvas-2 py-24">
       <div className="max-w-4xl mx-auto px-6">
         <Reveal>
           <p className="font-mark text-2xl text-clay mb-2 -rotate-1">Questions</p>

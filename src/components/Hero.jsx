@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import SwatchDivider from "./SwatchDivider";
 
 const container = {
@@ -52,18 +51,18 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={line} className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/contact-us"
+            <a
+              href="#contact"
               className="bg-mustard hover:bg-clay hover:text-canvas text-ink font-semibold px-6 py-3 rounded-sm transition-colors duration-200"
             >
               Book Your Estimate
-            </Link>
-            <Link
-              href="/portfolio"
+            </a>
+            <a
+              href="#work"
               className="border border-canvas/30 hover:border-mustard hover:text-mustard px-6 py-3 rounded-sm transition-colors duration-200"
             >
               See Recent Work
-            </Link>
+            </a>
           </motion.div>
 
           <motion.div
@@ -84,81 +83,36 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="relative aspect-[4/3]">
-            <svg
-              viewBox="0 0 520 420"
-              className="w-full h-full"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <clipPath id="strokeReveal">
-                  <motion.rect
-                    x="46"
-                    y="238"
-                    height="120"
-                    initial={{ width: 0 }}
-                    animate={{ width: 400 }}
-                    transition={{ duration: 0.9, delay: 0.7, ease: [0.65, 0, 0.35, 1] }}
-                  />
-                </clipPath>
-              </defs>
+          <div className="relative bg-wet-dark rounded-md p-8 aspect-[4/3] flex flex-col justify-between shadow-2xl shadow-black/30">
+            <div className="flex justify-between text-[11px] text-canvas/50 uppercase tracking-widest">
+              <span>Job Card</span>
+              <span>2 Coats · Sealed</span>
+            </div>
 
-              {/* painted stroke */}
-              <g clipPath="url(#strokeReveal)">
-                <path
-                  d="M50 300 C60 260 140 260 170 285 C200 310 260 310 290 285 C320 260 380 260 410 290 C425 305 420 325 400 330 C340 345 260 320 220 335 C170 350 100 340 65 325 C45 317 40 308 50 300 Z"
-                  className="fill-mustard"
-                />
-              </g>
-
-              {/* drips */}
-              <motion.circle
-                cx="120"
-                cy="345"
-                r="5"
-                className="fill-mustard"
-                initial={{ opacity: 0, y: -6 }}
+            <div className="text-center">
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5, duration: 0.4 }}
-              />
-              <motion.circle
-                cx="330"
-                cy="352"
-                r="4"
-                className="fill-mustard"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.65, duration: 0.4 }}
-              />
-
-              {/* brush, tip resting at the end of the stroke */}
-              <motion.g
-                initial={{ opacity: 0, x: 60, y: -50, rotate: -18 }}
-                animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-                transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: 1.1, duration: 0.5 }}
+                className="font-display text-8xl font-bold text-mustard leading-none"
               >
-                <g transform="translate(420 288) rotate(-38)">
-                  {/* bristles */}
-                  <path
-                    d="M-66 -20 L-4 -14 L0 0 L-4 14 L-66 20 Q-50 0 -66 -20 Z"
-                    className="fill-canvas-2"
-                    stroke="#0C315E"
-                    strokeOpacity="0.08"
-                  />
-                  <path d="M-58 -13 L-10 -8" stroke="#0C315E" strokeOpacity="0.15" strokeWidth="1.5" />
-                  <path d="M-58 13 L-10 8" stroke="#0C315E" strokeOpacity="0.15" strokeWidth="1.5" />
-                  {/* wet paint on tip */}
-                  <circle cx="-2" cy="0" r="9" className="fill-mustard" />
-                  {/* ferrule */}
-                  <rect x="-4" y="-17" width="30" height="34" rx="4" fill="#C7CDD6" />
-                  <rect x="-4" y="-17" width="30" height="6" rx="3" fill="#EDF1F5" opacity="0.6" />
-                  {/* handle */}
-                  <rect x="22" y="-13" width="250" height="26" rx="13" className="fill-canvas" />
-                  <rect x="22" y="-13" width="250" height="9" rx="4.5" fill="#ffffff" opacity="0.25" />
-                </g>
-              </motion.g>
-            </svg>
+                48h
+              </motion.p>
+              <p className="text-xs uppercase tracking-[0.3em] text-canvas/60 mt-2">
+                From Walkthrough to Written Quote
+              </p>
+            </div>
+
+            <div className="flex gap-2">
+              {["Benjamin Moore", "Sherwin-Williams", "Behr"].map((brand) => (
+                <span
+                  key={brand}
+                  className="text-[10px] uppercase tracking-wide bg-canvas/10 text-canvas/60 px-2 py-1 rounded-sm"
+                >
+                  {brand}
+                </span>
+              ))}
+            </div>
           </div>
 
           <motion.div

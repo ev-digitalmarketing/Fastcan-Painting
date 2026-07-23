@@ -2,16 +2,16 @@
 
 :root {
   --background: #F1ECE2;
-  --foreground: #0C315E;
+  --foreground: #201F1D;
 
-  --color-ink: #0C315E;
+  --color-ink: #201F1D;
   --color-canvas: #F1ECE2;
   --color-canvas-2: #E8E0D0;
-  --color-wet: #38567B;
-  --color-wet-dark: #092546;
-  --color-clay: #BF4D02;
-  --color-mustard: #F56302;
-  --color-steel: #6B7686;
+  --color-wet: #3F6659;
+  --color-wet-dark: #2C4A40;
+  --color-clay: #B5502F;
+  --color-mustard: #D6A64A;
+  --color-steel: #8A8377;
 }
 
 @theme inline {
