@@ -1,20 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 
 const links = [
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#work", label: "Work" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/residential-services", label: "Residential Services" },
+  { href: "/commercial-services", label: "Commercial Services" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/contact-us", label: "Contact Us" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -22,6 +26,10 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -36,16 +44,25 @@ export default function Navbar() {
           scrolled ? "h-16" : "h-20"
         }`}
       >
-        <a href="#top" className="font-display text-2xl text-canvas font-bold tracking-tight">
+        <Link href="/" className="font-display text-2xl text-canvas font-bold tracking-tight">
           Fastcan<span className="text-mustard">.</span>
-        </a>
+        </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm text-canvas font-bold">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="brush-underline hover:text-mustard transition-colors">
-              {l.label}
-            </a>
-          ))}
+        <nav className="hidden lg:flex items-center gap-7 text-sm text-canvas/80">
+          {links.map((l) => {
+            const active = l.href === "/" ? pathname === "/" : pathname?.startsWith(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`brush-underline transition-colors ${
+                  active ? "text-canvas" : "hover:text-canvas"
+                }`}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-4">
@@ -56,16 +73,16 @@ export default function Navbar() {
             <Phone size={14} />
             (416) 555-0142
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/contact-us"
             className="hidden sm:inline-block bg-mustard hover:bg-clay hover:text-canvas text-ink font-semibold text-sm px-4 py-2 rounded-sm transition-colors duration-200"
           >
             Get a Quote
-          </a>
+          </Link>
           <button
             aria-label="Toggle menu"
             onClick={() => setOpen((o) => !o)}
-            className="md:hidden text-canvas p-2 -mr-2"
+            className="lg:hidden text-canvas p-2 -mr-2"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -79,21 +96,20 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden bg-ink border-t border-canvas/10"
+            className="lg:hidden overflow-hidden bg-ink border-t border-canvas/10"
           >
-            <div className="px-6 py-4 flex flex-col gap-4 text-canvas font-bold">
+            <div className="px-6 py-4 flex flex-col gap-4 text-canvas/80">
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="hover:text-mustard">
+                <Link key={l.href} href={l.href} className="hover:text-canvas">
                   {l.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
+              <Link
+                href="/contact-us"
                 className="bg-mustard text-ink font-semibold text-sm px-4 py-2 rounded-sm text-center"
               >
                 Get a Quote
-              </a>
+              </Link>
             </div>
           </motion.nav>
         )}

@@ -14,7 +14,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="bg-ink text-canvas py-24 relative">
+    <section id="process" className="bg-ink text-canvas py-14 relative">
       <div className="max-w-7xl mx-auto px-6">
         <Reveal>
           <p className="font-mark text-2xl text-mustard mb-2 -rotate-1">How it works</p>
